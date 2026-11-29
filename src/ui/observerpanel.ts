@@ -1,8 +1,9 @@
 /**
- * THE headline mechanism: one observer, one wire, two ClientHellos — and the
- * single field that differs. Both packets are genuinely built (real
- * serialization, real HPKE seal for the ECH one); the observer genuinely
- * parses the bytes it is shown and nothing else.
+ * THE headline mechanism: one observer, one wire, and two ClientHellos. Both
+ * packets are genuinely built (real serialization, real HPKE seal for the ECH
+ * one); the observer genuinely parses the bytes it is shown and nothing else.
+ * SNI is the visual focus, but ECH encrypts a private ClientHelloInner rather
+ * than applying encryption to that field alone.
  */
 import { plainClientHello, sealEch } from '../ech/ech';
 import { observeClientHello, type ObserverReport } from '../ech/observer';
@@ -95,7 +96,7 @@ function stagedWireCard(spec: WireCardSpec): { card: HTMLElement; steps: (() => 
 export function observerPanel(): HTMLElement {
   const panel = el('section', { class: 'panel', 'aria-labelledby': 'obs-h' });
   panel.append(
-    el('h2', { id: 'obs-h' }, 'The observer panel — one field'),
+    el('h2', { id: 'obs-h' }, 'The observer panel — private inner, public outer'),
     el(
       'p',
       { class: 'panel-lede' },
@@ -201,7 +202,8 @@ export function observerPanel(): HTMLElement {
       results.append(plain.card, ech.card);
 
       // Advance both cards in lockstep so the learner watches the SAME observer
-      // do the SAME work to two packets and sees the one field diverge.
+      // do the SAME work to two packets and sees the server-name symptom of the
+      // larger private-inner/public-outer construction.
       const narration = [
         'Both packets are on the wire. Reading the raw bytes…',
         'The observer parses each packet — watch the SNI field.',

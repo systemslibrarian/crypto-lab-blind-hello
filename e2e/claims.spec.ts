@@ -17,6 +17,16 @@ async function load(page: Page): Promise<void> {
   await expect(page.locator('#obs-host')).toBeVisible();
 }
 
+test('the on-ramp teaches a private ClientHelloInner, not SNI-only encryption', async ({
+  page,
+}) => {
+  await load(page);
+
+  await expect(page.getByRole('heading', { name: 'The observer panel — private inner, public outer' })).toBeVisible();
+  await expect(page.locator('#app')).toContainText(/private ClientHelloInner containing the hostname and other sensitive parameters/i);
+  await expect(page.locator('#app')).not.toContainText(/ECH encrypts (?:that |only |just )?one field/i);
+});
+
 test('the observer verdict names the destination it was actually computed for', async ({
   page,
 }) => {
