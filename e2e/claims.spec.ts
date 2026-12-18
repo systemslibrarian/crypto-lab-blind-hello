@@ -27,6 +27,16 @@ test('the on-ramp teaches a private ClientHelloInner, not SNI-only encryption', 
   await expect(page.locator('#app')).not.toContainText(/ECH encrypts (?:that |only |just )?one field/i);
 });
 
+test('the HPKE glossary distinguishes the seal from handshake acceptance', async ({ page }) => {
+  await load(page);
+  await page.getByText('The four words you need', { exact: true }).click();
+  const hpke = page.getByRole('listitem').filter({ hasText: 'Hybrid Public Key Encryption (RFC 9180)' });
+  await expect(hpke).toContainText('seals the private ClientHelloInner');
+  await expect(hpke).toContainText('the client also checks a transcript-derived signal');
+  await expect(hpke).toContainText('The demo stops short of that handshake check');
+  await expect(hpke.getByRole('link', { name: 'RFC 9849 §6.1.4' })).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9849.html#section-6.1.4');
+});
+
 test('the observer verdict names the destination it was actually computed for', async ({
   page,
 }) => {
