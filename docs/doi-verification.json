@@ -1,0 +1,81 @@
+{
+  "checkedUtc": "2026-12-21T02:06:28.661088+00:00",
+  "scope": "Bibliographic DOI, edition and attribution checks for existing TLS, ECH and HPKE references. No protocol attack work or new scientific reading credit; full rollout states remain unchanged.",
+  "catalogSearches": [
+    "RFC 9849 and RFC 8744: DOI and official source URL searched across All Papers rows 1:62480 in bounded chunks; titles searched in B30001:B62480. Identities unresolved."
+  ],
+  "records": [
+    {
+      "catalogId": "CL31224",
+      "catalogRowAtCheck": 57736,
+      "doi": "10.17487/RFC9846",
+      "crossrefDoi": "10.17487/rfc9846",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "authors": [
+        "E. Rescorla"
+      ],
+      "editors": [],
+      "year": 2026,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9846",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9846"
+    },
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.17487/RFC9849",
+      "crossrefDoi": "10.17487/rfc9849",
+      "title": "TLS Encrypted Client Hello",
+      "authors": [
+        "E. Rescorla",
+        "K. Oku",
+        "N. Sullivan",
+        "C. A. Wood"
+      ],
+      "editors": [],
+      "year": 2026,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9849",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9849",
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    },
+    {
+      "catalogId": "CL18597",
+      "catalogRowAtCheck": 43622,
+      "doi": "10.17487/RFC9180",
+      "crossrefDoi": "10.17487/rfc9180",
+      "title": "Hybrid Public Key Encryption",
+      "authors": [
+        "R. Barnes",
+        "K. Bhargavan",
+        "B. Lipp",
+        "C. Wood"
+      ],
+      "editors": [],
+      "year": 2022,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9180",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9180"
+    },
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.17487/RFC8744",
+      "crossrefDoi": "10.17487/rfc8744",
+      "title": "Issues and Requirements for Server Name Identification (SNI) Encryption in TLS",
+      "authors": [
+        "C. Huitema"
+      ],
+      "editors": [],
+      "year": 2020,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8744",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8744",
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    }
+  ]
+}

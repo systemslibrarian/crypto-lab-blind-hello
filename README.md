@@ -64,6 +64,27 @@ npm run build      # typecheck + production build
 npm run test:a11y  # WCAG 2.1 AA gate, 2 themes x 2 viewports (requires: npx playwright install chromium)
 ```
 
+## Further reading
+
+The reading section is visible outside `<main>`, before the footer. Its HTML and
+this list are generated from `src/reading.json`; the build checks both copies.
+DOI metadata, editions and author bylines were checked against Crossref and the
+RFC Editor on **21 December 2026 UTC**.
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **TLS wire format.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). Defines the TLS 1.3 handshake and extension structures shown on the modeled wire.
+- **Encrypted Client Hello.** E. Rescorla, K. Oku, N. Sullivan, C. A. Wood. TLS Encrypted Client Hello. RFC 9849, RFC Editor, 2026. [doi:10.17487/RFC9849](https://doi.org/10.17487/RFC9849). Defines the ClientHelloInner and ClientHelloOuter encoding used by the ECH exhibit.
+- **HPKE seal and open.** R. Barnes, K. Bhargavan, B. Lipp, C. Wood. Hybrid Public Key Encryption. RFC 9180, RFC Editor, 2022. [doi:10.17487/RFC9180](https://doi.org/10.17487/RFC9180). Defines the HPKE construction used to encrypt and open the private inner hello.
+- **Hostname privacy context.** C. Huitema. Issues and Requirements for Server Name Identification (SNI) Encryption in TLS. RFC 8744, RFC Editor, 2020. [doi:10.17487/RFC8744](https://doi.org/10.17487/RFC8744). Background on the SNI privacy requirements that motivate ECH.
+
+<!-- END GENERATED FURTHER READING -->
+
+The Master Catalog identities for RFC 9849 and RFC 8744 remain unresolved after
+bounded searches. Their publisher DOI metadata is verified; no IDs are invented.
+The [verification record](docs/doi-verification.json) preserves the scope. This
+bibliographic update does not complete the full literature/Accuracy rollout pass.
+
 ## Related Demos
 
 - [crypto-lab-hpke-envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) — the HPKE implementation this lab imports, with every internal stage exposed.
