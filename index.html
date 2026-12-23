@@ -150,7 +150,20 @@
           <p class="cl-hero-why-text">A TLS connection can protect page contents while its first ClientHello reveals the hostname. ECH encrypts a private ClientHelloInner containing SNI and other parameters. An observer still sees the outer hello, destination IP and traffic pattern.</p>
         </aside>
       </header>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#observer"><span class="exhibit-strip-num" aria-hidden="true">01</span> The observer panel</a></li>
+          <li><a class="exhibit-strip-item" href="#inner-outer"><span class="exhibit-strip-num" aria-hidden="true">02</span> Inner and outer</a></li>
+          <li><a class="exhibit-strip-item" href="#bootstrap"><span class="exhibit-strip-num" aria-hidden="true">03</span> The bootstrap problem</a></li>
+          <li><a class="exhibit-strip-item" href="#break-it"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break it yourself</a></li>
+          <li><a class="exhibit-strip-item" href="#whose-key"><span class="exhibit-strip-num" aria-hidden="true">05</span> Whose key did you encrypt to?</a></li>
+          <li><a class="exhibit-strip-item" href="#grease"><span class="exhibit-strip-num" aria-hidden="true">06</span> GREASE</a></li>
+          <li><a class="exhibit-strip-item" href="#deployment"><span class="exhibit-strip-num" aria-hidden="true">07</span> Where ECH actually stands</a></li>
+        </ol>
+      </nav>
     </div>
+    <!-- Same column as #app (one width rule in src/styles.css): the end of the page. -->
+    <div class="page-end">
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -186,6 +199,7 @@
     <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
