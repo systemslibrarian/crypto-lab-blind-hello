@@ -37,7 +37,7 @@
     "doi": "10.1145/3548606.3559360",
     "catalogId": "CL10444",
     "checkedUtc": "2026-12-23",
-    "note": "Gives the first mechanized analysis, in ProVerif, of the privacy of the TLS 1.3 handshake with and without ECH, and discusses active attacks on early ECH drafts and how the later drafts account for them: a formal look at the privacy that Exhibits 1 and 2 show on the wire."
+    "note": "Gives the first mechanized analysis, in ProVerif, of the privacy of the TLS 1.3 handshake with and without ECH, and discusses the active attacks found on early ECH drafts and how the latest draft accounts for them: a formal look at the privacy that Exhibits 1 and 2 show on the wire."
   },
   {
     "label": "Traffic analysis of encrypted DNS",
