@@ -76,6 +76,76 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc8744",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8744",
       "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    },
+    {
+      "catalogId": "CL10444",
+      "doi": "10.1145/3548606.3559360",
+      "title": "A Symbolic Analysis of Privacy for TLS 1.3 with Encrypted Client Hello",
+      "authors": [
+        "Karthikeyan Bhargavan",
+        "Vincent Cheval",
+        "Christopher A. Wood"
+      ],
+      "year": 2022,
+      "venue": "Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "365-379",
+      "citation": "K. Bhargavan, V. Cheval, C. A. Wood. A Symbolic Analysis of Privacy for TLS 1.3 with Encrypted Client Hello. Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 365-379, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3548606.3559360"
+    },
+    {
+      "catalogId": "CL12345",
+      "doi": "10.14722/ndss.2020.24301",
+      "title": "Encrypted DNS --> Privacy? A Traffic Analysis Perspective",
+      "authors": [
+        "Sandra Siby",
+        "Marc Juarez",
+        "Claudia Díaz",
+        "Narseo Vallina-Rodríguez",
+        "Carmela Troncoso"
+      ],
+      "year": 2020,
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "citation": "S. Siby, M. Juarez, C. Díaz, N. Vallina-Rodríguez, C. Troncoso. Encrypted DNS ⇒ Privacy? A Traffic Analysis Perspective. Network and Distributed System Security Symposium (NDSS), 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2020.24301"
+    },
+    {
+      "catalogId": "CL12301",
+      "doi": "10.1145/3372297.3417280",
+      "title": "DNS Cache Poisoning Attack Reloaded: Revolutions with Side Channels",
+      "authors": [
+        "Keyu Man",
+        "Zhiyun Qian",
+        "Zhongjie Wang",
+        "Xiaofeng Zheng",
+        "Youjun Huang",
+        "Haixin Duan"
+      ],
+      "year": 2020,
+      "venue": "Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1337-1350",
+      "citation": "K. Man, Z. Qian, Z. Wang, X. Zheng, Y. Huang, H. Duan. DNS Cache Poisoning Attack Reloaded: Revolutions with Side Channels. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 1337-1350, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417280"
+    },
+    {
+      "catalogId": "CL12400",
+      "doi": "10.2478/popets-2021-0078",
+      "title": "Domain name encryption is not enough: privacy leakage via IP-based website fingerprinting",
+      "authors": [
+        "Nguyen Phong Hoang",
+        "Arian Akhavan Niaki",
+        "Phillipa Gill",
+        "Michalis Polychronakis"
+      ],
+      "year": 2021,
+      "venue": "Proceedings on Privacy Enhancing Technologies",
+      "pages": "420-440",
+      "citation": "N. P. Hoang, A. A. Niaki, P. Gill, M. Polychronakis. Domain name encryption is not enough: privacy leakage via IP-based website fingerprinting. Proceedings on Privacy Enhancing Technologies 2021(4), pp. 420-440, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.2478/popets-2021-0078"
     }
-  ]
+  ],
+  "researchPapersCheck": "2026-12-23: four research papers added to Further reading; title, year, first author and abstract checked against OpenAlex (metadataSource on each record). The catalog row for CL12345 gives 2018, the year of the preprint; the DOI and OpenAlex give the NDSS 2020 version, which the citation uses. CL12301's catalog title omits the subtitle that OpenAlex gives."
 }

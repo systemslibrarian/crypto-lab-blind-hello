@@ -69,14 +69,21 @@ npm run test:a11y  # WCAG 2.1 AA gate, 2 themes x 2 viewports (requires: npx pla
 The reading section is visible outside `<main>`, before the footer. Its HTML and
 this list are generated from `src/reading.json`; the build checks both copies.
 DOI metadata, editions and author bylines were checked against Crossref and the
-RFC Editor on **21 December 2026 UTC**.
+RFC Editor on **21 December 2026 UTC**. The four research papers that follow
+the specifications were checked against OpenAlex on **23 December 2026 UTC**.
 
 <!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
 - **TLS wire format.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). Defines the TLS 1.3 handshake and extension structures shown on the modeled wire.
 - **Encrypted Client Hello.** E. Rescorla, K. Oku, N. Sullivan, C. A. Wood. TLS Encrypted Client Hello. RFC 9849, RFC Editor, 2026. [doi:10.17487/RFC9849](https://doi.org/10.17487/RFC9849). Defines the ClientHelloInner and ClientHelloOuter encoding used by the ECH exhibit.
 - **HPKE seal and open.** R. Barnes, K. Bhargavan, B. Lipp, C. Wood. Hybrid Public Key Encryption. RFC 9180, RFC Editor, 2022. [doi:10.17487/RFC9180](https://doi.org/10.17487/RFC9180). Defines the HPKE construction used to encrypt and open the private inner hello.
 - **Hostname privacy context.** C. Huitema. Issues and Requirements for Server Name Identification (SNI) Encryption in TLS. RFC 8744, RFC Editor, 2020. [doi:10.17487/RFC8744](https://doi.org/10.17487/RFC8744). Background on the SNI privacy requirements that motivate ECH.
+- **Formal privacy analysis of ECH.** K. Bhargavan, V. Cheval, C. A. Wood. A Symbolic Analysis of Privacy for TLS 1.3 with Encrypted Client Hello. Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 365-379, 2022. [doi:10.1145/3548606.3559360](https://doi.org/10.1145/3548606.3559360). Gives the first mechanized analysis, in ProVerif, of the privacy of the TLS 1.3 handshake with and without ECH, and discusses active attacks on early ECH drafts and how the later drafts account for them: a formal look at the privacy that Exhibits 1 and 2 show on the wire.
+- **Traffic analysis of encrypted DNS.** S. Siby, M. Juarez, C. Díaz, N. Vallina-Rodríguez, C. Troncoso. Encrypted DNS ⇒ Privacy? A Traffic Analysis Perspective. Network and Distributed System Security Symposium (NDSS), 2020. [doi:10.14722/ndss.2020.24301](https://doi.org/10.14722/ndss.2020.24301). Shows that traffic analysis of encrypted DNS still identifies the domains a user visits with high accuracy and that the standard padding schemes are not effective, a limit on the encrypted-DNS fix in the bootstrap exhibit (Exhibit 3).
+- **Forging plaintext DNS answers.** K. Man, Z. Qian, Z. Wang, X. Zheng, Y. Huang, H. Duan. DNS Cache Poisoning Attack Reloaded: Revolutions with Side Channels. Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 1337-1350, 2020. [doi:10.1145/3372297.3417280](https://doi.org/10.1145/3372297.3417280). Shows that an off-path attacker can still poison DNS resolver caches with forged answers by guessing the source port and the transaction ID separately through a side channel, the kind of forged plaintext DNS answer the substituted-config exhibit (Exhibit 5) assumes.
+- **IP-based website fingerprinting.** N. P. Hoang, A. A. Niaki, P. Gill, M. Polychronakis. Domain name encryption is not enough: privacy leakage via IP-based website fingerprinting. Proceedings on Privacy Enhancing Technologies 2021(4), pp. 420-440, 2021. [doi:10.2478/popets-2021-0078](https://doi.org/10.2478/popets-2021-0078). Identifies 84% of more than 200,000 websites from destination IP addresses alone, assuming DoH, DoT and ECH everywhere, because pages load resources from several domains: the destination-IP leak the observer reports and the dedicated-IP and companion-connection limits of the deployment exhibit.
 
 <!-- END GENERATED FURTHER READING -->
 
@@ -87,10 +94,15 @@ bibliographic update does not complete the full literature/Accuracy rollout pass
 
 ## Related Demos
 
-- [crypto-lab-hpke-envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) — the HPKE implementation this lab imports, with every internal stage exposed.
-- [crypto-lab-tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) / [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) — the handshake that follows the ClientHello.
-- [crypto-lab-blind-relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) — OHTTP: hiding metadata from the server rather than the network.
-- [crypto-lab-downgrade-wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) — what "the client retries without the protection" costs, as a genre.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/)
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
+- [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/)
+- [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 
