@@ -195,7 +195,7 @@ export function observerPanel(): HTMLElement {
           echExposed
             ? chip('alarm', 'Privacy verdict:', 'observer read your destination — EXPOSED')
             : chip('ok', 'Privacy verdict:', `observer read only “${echReport.sniVisible}” — your destination stayed inside the ciphertext`),
-          chip('warn', 'One condition:', 'this holds only if the ECHConfig lookup was also encrypted — see “The bootstrap problem” below'),
+          chip('warn', 'One condition:', 'this holds only if the ECHConfig reached you without a plaintext lookup (encrypted DNS, preconfiguration, or another authenticated channel) — see “The bootstrap problem” below'),
         ],
       });
 

@@ -6,11 +6,13 @@
  * fields, and the tests check both.
  */
 import { describe, expect, test } from 'vitest';
-import { parseClientHello, serializeClientHello } from './clienthello';
+import { EXT_ECH, parseClientHello, serializeClientHello } from './clienthello';
 import { parseECHConfigList } from './echconfig';
 import {
   EchServer,
   echInfo,
+  echOuterExtension,
+  parseEchExtension,
   encodeClientHelloInner,
   greaseClientHello,
   innerPaddingLength,
@@ -61,6 +63,55 @@ describe('ECH round-trip (client seal → server open)', () => {
     expect(new TextDecoder().decode(info.slice(0, 7))).toBe('tls ech');
     expect(info[7]).toBe(0);
     expect(bytesToHex(info.slice(8))).toBe(bytesToHex(server.config.raw));
+  });
+});
+
+describe('the outer cipher suite must be one the ECHConfig advertises (RFC 9849 §5, §7.1)', () => {
+  // The client is handed the server's exact ECHConfig bytes (so the HPKE info
+  // matches and the open itself would succeed) but a different suite label.
+  async function sealWithSuite(kdfId: number, aeadId: number) {
+    const server = freshServer();
+    const relabelled = { ...server.config, cipherSuites: [{ kdfId, aeadId: aeadId as typeof server.config.cipherSuites[number]['aeadId'] }] };
+    const sealed = await sealEch({ innerServerName: 'private.example', config: relabelled, ephemeralIkm: IKM_E });
+    return server.accept(sealed.wire);
+  }
+
+  test('the advertised HKDF-SHA256 / AES-128-GCM suite is accepted', async () => {
+    const result = await sealWithSuite(0x0001, 0x0001);
+    expect(result.action).toBe('accepted-inner');
+    expect(result.innerSni).toBe('private.example');
+  });
+
+  for (const [label, kdfId, aeadId] of [
+    ['an unadvertised KDF (HKDF-SHA384)', 0x0002, 0x0001],
+    ['an unknown KDF identifier', 0xffff, 0x0001],
+    ['an unadvertised AEAD (ChaCha20-Poly1305)', 0x0001, 0x0003],
+  ] as const) {
+    test(`${label} is skipped without an open, like an unknown config_id`, async () => {
+      const result = await sealWithSuite(kdfId, aeadId);
+      expect(result.hpkeOpen).toBe('not-attempted');
+      expect(result.action).toBe('continue-outer');
+      expect(result.innerSni).toBeUndefined();
+      expect(result.retryConfigs).toBeDefined();
+    });
+  }
+
+  test('an unknown AEAD identifier on the wire is skipped, not handed to HPKE', async () => {
+    const server = freshServer();
+    const sealed = await sealEch({ innerServerName: 'private.example', config: server.config, ephemeralIkm: IKM_E });
+    const outer = parseClientHello(sealed.wire).ch;
+    const patched = {
+      ...outer,
+      extensions: outer.extensions.map((e) => {
+        if (e.type !== EXT_ECH) return e;
+        const body = parseEchExtension(e.data);
+        if (body.kind !== 'outer') throw new Error('expected an outer ECH extension');
+        return echOuterExtension({ ...body, aeadId: 0xfffe as typeof body.aeadId });
+      }),
+    };
+    const result = await server.accept(serializeClientHello(patched));
+    expect(result.hpkeOpen).toBe('not-attempted');
+    expect(result.action).toBe('continue-outer');
   });
 });
 

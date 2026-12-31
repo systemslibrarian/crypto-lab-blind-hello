@@ -47,8 +47,9 @@ export function dnsPanel(): HTMLElement {
         'p',
         {},
         'ECH hides the hostname inside TLS. The key that makes that possible arrives over DNS. Plaintext DNS announces the hostname. ' +
-          'So ECH only means something when the DNS lookup is itself encrypted (DoH/DoT) — encrypting the lookup that exists to encrypt the hello. ' +
-          'Deployed ECH accepts this: Firefox, for example, only enables ECH when DoH is on. There is no trick that removes the dependency; there is only moving the trust to the resolver.',
+          'In this DNS-bootstrapped deployment, fetching the ECHConfig over plaintext DNS leaks the destination before ECH can protect the ClientHello. ' +
+          'Encrypted DNS (DoH/DoT), a preconfigured ECHConfig, or another authenticated delivery path closes that leak (RFC 9849 §3.2 allows each); each has its own trust and metadata properties. ' +
+          'Deployed browsers mostly take the DNS route: Firefox, for example, enables ECH when DoH is on, which moves the trust to the resolver.',
       ),
     ),
   );

@@ -20,6 +20,7 @@ import { type ECHConfig, makeECHConfig, serializeECHConfigList } from './echconf
 import {
   type AeadId,
   AEAD_AES_128_GCM,
+  AEAD_NAMES,
   concatBytes,
   deriveKeyPair,
   generateKeyPair,
@@ -368,6 +369,20 @@ export class EchServer {
         retryConfigs: this.retryConfigs(),
       };
     }
+    // RFC 9849 §5 and §7.1: the outer's (KDF, AEAD) pair must be one this
+    // ECHConfig advertises, and one the HPKE hub implements (HKDF-SHA256 with
+    // AES-128-GCM or ChaCha20-Poly1305). Otherwise the server skips this
+    // config without trying to open, exactly as for an unknown config_id.
+    const suite = this.config_.cipherSuites.find((s) => s.kdfId === body.kdfId && s.aeadId === body.aeadId);
+    if (!suite || suite.kdfId !== KDF_ID || !Object.hasOwn(AEAD_NAMES, suite.aeadId)) {
+      return {
+        echPresent: true,
+        outerSni,
+        hpkeOpen: 'not-attempted',
+        action: 'continue-outer',
+        retryConfigs: this.retryConfigs(),
+      };
+    }
     // Reconstruct the AAD: the outer with the payload zeroed. Any bit an
     // attacker changed anywhere in the outer changes these bytes.
     const zeroed: ClientHello = {
@@ -388,7 +403,7 @@ export class EchServer {
     try {
       const hpke = setupRecipient({
         mode: MODE_BASE,
-        aeadId: body.aeadId,
+        aeadId: suite.aeadId,
         enc: body.enc,
         skR: this.keyPair.sk,
         info: echInfo(this.config_),
